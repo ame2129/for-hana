@@ -1,6 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>For Hana</title>
 <meta name="claude:search" content="A romantic birthday gift website for a girlfriend named Hana, from Amare. Open the gift, read a love letter, scroll a timeline of moments, tap cards for reasons to love her, then blow out a candle for a confetti finale. Soft rose and plum look, English and Amharic with a language toggle.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A birthday gift for Hana">
+<meta name="theme-color" content="#d9436f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="For Hana ♥">
+<meta property="og:description" content="Open your gift">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Ethiopic:wght@400;600&display=swap">
 <style>
 /* Layout: one centered column of soft sections on a blush-to-plum ground; the intro gate opens into letter, timeline, reason cards and a candle finale. */
@@ -9,6 +20,7 @@
   --rose:#d9436f; --rose-soft:#f7b5c6; --card:#ffffff; --line:#f0c9d3; --gold:#c98a2b;
   --display:"Fraunces","Noto Sans Ethiopic",Georgia,serif;
   --body:"DM Sans","Noto Sans Ethiopic",system-ui,sans-serif;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#240f1d; --bg2:#3a1630; --ink:#ffe9ee; --muted:#d6a3b5;
@@ -18,16 +30,17 @@
   --rose:#ff7a9d; --rose-soft:#7a2c49; --card:#35172b; --line:#5a2943; --gold:#f0c26a; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+[hidden]{display:none!important}
 body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;min-height:100vh}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;min-height:100vh;min-height:100dvh;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:640px;margin:0 auto;padding-block:28px 72px}
 h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
 h2{font-size:clamp(1.7rem,6vw,2.3rem);text-align:center;margin-bottom:28px}
 section{margin-top:84px}
 .kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700;text-align:center}
 .bar{display:flex;justify-content:flex-end;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);padding:10px 0;z-index:5}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.bar button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;min-height:40px;border-radius:99px;cursor:pointer}
 .bar button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* intro */
@@ -36,11 +49,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hero p{color:var(--muted);max-width:30ch;margin:0 auto 30px}
 .heart{width:86px;height:86px;margin:0 auto;display:block;animation:beat 1.8s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.cta{font:inherit;font-weight:700;background:var(--rose);color:#fff;border:0;border-radius:99px;padding:14px 32px;cursor:pointer;box-shadow:0 8px 22px color-mix(in srgb,var(--rose) 40%,transparent)}
+.cta{font:inherit;font-weight:700;background:var(--rose);color:#fff;border:0;border-radius:99px;padding:14px 32px;cursor:pointer;box-shadow:0 8px 22px rgba(217,67,111,.4);box-shadow:0 8px 22px color-mix(in srgb,var(--rose) 40%,transparent)}
 .cta:active{transform:translateY(1px)}
 #gift[hidden]{display:none}
 /* letter */
-.letter{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:30px 26px;box-shadow:0 14px 34px color-mix(in srgb,var(--rose) 14%,transparent)}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:30px 26px;box-shadow:0 14px 34px rgba(217,67,111,.14);box-shadow:0 14px 34px color-mix(in srgb,var(--rose) 14%,transparent)}
 .letter p{margin:0 0 16px}
 .letter .sign{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--rose);margin:24px 0 0;text-align:right}
 /* timeline */
@@ -67,7 +80,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .cp{font:inherit;color:inherit;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px;border:2px dashed var(--rose-soft);background:var(--card);border-radius:14px;padding:16px 18px;cursor:pointer;min-width:0}
 .cp span{min-width:0}
 .cp em{font-style:normal;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);white-space:nowrap}
-.cp.done{border-style:solid;border-color:var(--rose);background:color-mix(in srgb,var(--rose) 12%,var(--card))}
+.cp.done{border-style:solid;border-color:var(--rose);background:var(--card);background:color-mix(in srgb,var(--rose) 12%,var(--card))}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center}
 .out{font-family:var(--display);font-style:italic;font-size:1.35rem;line-height:1.35;min-height:3.8em;display:flex;align-items:center;justify-content:center;margin:0 0 18px;text-wrap:balance}
 .cta.alt{background:transparent;color:var(--rose);border:2px solid var(--rose);box-shadow:none}
@@ -85,13 +98,15 @@ textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #wish h2{color:var(--rose);font-size:clamp(2rem,9vw,3.2rem);margin-bottom:10px}
 #wish[hidden]{display:none}
 #wish p{color:var(--muted);max-width:32ch;margin:0 auto}
-canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:20}
 .float{position:fixed;bottom:-30px;pointer-events:none;z-index:1;color:var(--rose-soft);animation:up linear forwards}
 @keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (min-width:900px){body{font-size:19px}.wrap{max-width:720px}}
 @media (prefers-reduced-motion:reduce){.heart,.flame{animation:none}.float{display:none}html{scroll-behavior:auto}}
 </style>
 
 <div class="wrap">
+  <noscript><p>Please turn on JavaScript to open your gift. / ስጦታውን ለመክፈት JavaScript ያብሩ።</p></noscript>
   <div class="bar" role="group" aria-label="Language">
     <button id="music" aria-pressed="false" aria-label="Music"></button>
     <button id="l-en" aria-pressed="true">English</button>
@@ -335,3 +350,5 @@ $("#blow").onclick=function(){
   $("#wish").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
 };
 </script>
+
+</html>
